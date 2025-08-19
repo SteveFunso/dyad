@@ -1089,4 +1089,13 @@ export class IpcClient {
   public async deletePrompt(id: number): Promise<void> {
     await this.ipcRenderer.invoke("prompts:delete", id);
   }
+
+  // --- MCP Server ---
+  public async startMcpServer(): Promise<void> {
+    await this.ipcRenderer.invoke("mcp:start-server");
+  }
+
+  public async stopMcpServer(): Promise<void> {
+    await this.ipcRenderer.invoke("mcp:stop-server");
+  }
 }
